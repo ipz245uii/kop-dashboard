@@ -1,0 +1,119 @@
+body {
+  font-family: sans-serif;
+  margin: 0;
+  padding: 20px;
+  background: #f5f5f5;
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+h1 { margin-bottom: 24px; }
+h2 { margin: 24px 0 12px; }
+
+/* KPI Grid */
+.kpi-grid {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.kpi-card {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px 24px;
+  min-width: 160px;
+}
+
+.kpi-card h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: #666;
+}
+
+.kpi-value {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 0 0 4px;
+}
+
+.positive { color: green; margin: 0; }
+.negative { color: red;   margin: 0; }
+
+/* Widgets Grid */
+.widgets-grid {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.widget {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px 24px;
+  min-width: 200px;
+}
+
+.widget h3 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: #666;
+}
+
+.counter-value {
+  font-size: 36px;
+  font-weight: bold;
+  margin: 0 0 12px;
+}
+
+.counter-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.counter-buttons button,
+.widget button {
+  padding: 6px 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: white;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.counter-buttons button:hover,
+.widget button:hover {
+  background: #f0f0f0;
+}
+
+/* FilteredList */
+select {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.mission-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 8px;
+}
+
+.mission-table th,
+.mission-table td {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.mission-table th {
+  background: #f9f9f9;
+  font-weight: 600;
+}
