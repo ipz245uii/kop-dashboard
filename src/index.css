@@ -169,3 +169,77 @@ body {
   text-align: center;
   color: #888;
 }
+
+/* ---- ЛР3: форма фільтрів ---- */
+.filters-widget {
+  margin-bottom: 24px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 140px;
+}
+
+.field-grow {
+  flex: 1;
+  min-width: 220px;
+}
+
+.field label {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.field input,
+.field select {
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  background: white;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: 2px solid #0066cc;
+  outline-offset: 1px;
+  border-color: #0066cc;
+}
+
+.reset-btn {
+  padding: 8px 16px;
+  border: 1px solid #0066cc;
+  border-radius: 6px;
+  background: white;
+  color: #0066cc;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.reset-btn:hover:not(:disabled) {
+  background: #0066cc;
+  color: white;
+}
+
+.reset-btn:disabled {
+  border-color: #ccc;
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+.state-hint {
+  font-size: 0.85rem;
+  color: #888;
+  margin: 8px 0 16px;
+}
+
+.status-partial { background: #ffe5d0; color: #8a4b08; }
