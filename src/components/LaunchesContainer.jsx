@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
+import { useNavigate } from "react-router";
+import { FiltersContext } from "../context/FiltersContext";
 import LaunchesTable from "./LaunchesTable";
 
 // звідки брати значення для сортування по кожній колонці
@@ -14,9 +16,12 @@ function compareValues(a, b) {
   return String(a ?? "").localeCompare(String(b ?? ""));
 }
 
-// контейнер: сортування і стани loading / error / empty
-// дані приходять через props з App
-function LaunchesContainer({ launches, loading, error, onReset }) {
+// контейнер: сортування, стани loading / error / empty і перехід на деталі
+// дані приходять через props з HomePage
+function LaunchesContainer({ launches, loading, error }) {
+  const navigate = useNavigate();
+  const { reset } = useContext(FiltersContext);
+
   const [sortField, setSortField] = useState("net");
   const [sortDir, setSortDir] = useState("desc");
 
@@ -29,6 +34,11 @@ function LaunchesContainer({ launches, loading, error, onReset }) {
       setSortField(field);
       setSortDir("asc");
     }
+  }
+
+  // дрілдаун: id іде в адресу, а сторінка деталей дістане його через useParams
+  function handleSelect(id) {
+    navigate(`/launch/${id}`);
   }
 
   // sorted — це копія масиву, оригінал launches не міняємо
@@ -62,7 +72,7 @@ function LaunchesContainer({ launches, loading, error, onReset }) {
       <div className="state-box">
         <p>Нічого не знайдено 🚀</p>
         <p className="state-hint">Спробуйте інший пошук або скиньте фільтри.</p>
-        <button type="button" className="reset-btn" onClick={onReset}>
+        <button type="button" className="reset-btn" onClick={reset}>
           Скинути фільтри
         </button>
       </div>
@@ -75,6 +85,7 @@ function LaunchesContainer({ launches, loading, error, onReset }) {
       sortField={sortField}
       sortDir={sortDir}
       onSort={handleSort}
+      onSelect={handleSelect}
     />
   );
 }

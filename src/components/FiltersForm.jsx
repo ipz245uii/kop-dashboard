@@ -1,8 +1,11 @@
+import { useContext } from "react";
 import { Controller } from "react-hook-form";
+import { FiltersContext } from "../context/FiltersContext";
 import { AGENCY_OPTIONS, STATUS_OPTIONS, LIMIT_OPTIONS } from "../filterOptions";
 
 // форма фільтрів, всі поля контрольовані:
 // value беремо зі стану форми, onChange його оновлює
+// control і reset беремо з контексту, тому props не потрібні
 
 // окремий компонент для select, щоб не повторювати код
 function SelectField({ name, label, control, options }) {
@@ -26,7 +29,9 @@ function SelectField({ name, label, control, options }) {
   );
 }
 
-function FiltersForm({ control, onReset, canReset }) {
+function FiltersForm() {
+  const { control, reset, isDirty } = useContext(FiltersContext);
+
   return (
     <form className="filters" onSubmit={(e) => e.preventDefault()}>
       <div className="field field-grow">
@@ -68,8 +73,8 @@ function FiltersForm({ control, onReset, canReset }) {
       <button
         type="button"
         className="reset-btn"
-        onClick={onReset}
-        disabled={!canReset}
+        onClick={reset}
+        disabled={!isDirty}
       >
         Скинути фільтри
       </button>

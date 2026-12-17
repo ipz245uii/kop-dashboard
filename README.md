@@ -1,8 +1,8 @@
-# Space Launch Dashboard — Лабораторна робота №3
+# Space Launch Dashboard - Лабораторна робота №4
 
 **Курс:** Компонентно-орієнтоване програмування (КОП)
-**Варіант:** 5 — Космічні запуски (lldev.thespacedevs.com)
-**Мета:** контрольовані форми (react-hook-form) та власні хуки `useDebounce` і `useFetch`.
+**Варіант:** 5 - Космічні запуски (lldev.thespacedevs.com)
+**Мета:** багатосторінковий інтерфейс (React Router v7), дрілдаун, Context замість prop drilling.
 
 ## Запуск
 
@@ -11,50 +11,53 @@ npm install
 npm run dev
 ```
 
-## Як це працює
+## Маршрути
+
+| Адреса | Сторінка |
+|---|---|
+| `/` | `HomePage`: фільтри, KPI, таблиця запусків |
+| `/launch/:id` | `LaunchDetailsPage`: розширена інформація про запуск |
+| будь-яка інша | `NotFoundPage` |
+
+`id` береться з адреси через `useParams`. Якщо запуску з таким id немає (API відповідає 404), показується повідомлення «Запуск не знайдено».
+
+## Як це з'єднано
 
 ```
-FiltersForm (react-hook-form, 4 контрольовані поля)
-      │ watch()
-      ▼
-useDebounce(search, 400 мс) ──┐
-фільтри agency/status/limit ──┴─► useFetch(url, params) ─► { data, loading, error }
-                                          │
-                       ┌──────────────────┴──────────────────┐
-                       ▼                                     ▼
-                KPI-картки (App)              LaunchesContainer → LaunchesTable
+main.jsx:  BrowserRouter
+  App.jsx: ThemeProvider
+             FiltersProvider
+               Routes -> Layout (шапка + перемикач теми + Outlet)
+                           ├─ "/"            HomePage
+                           ├─ "/launch/:id"  LaunchDetailsPage
+                           └─ "*"            NotFoundPage
 ```
+
+- **ThemeContext** - тема (світла/темна) і `toggleTheme`. Читається через `useContext` у `ThemeToggle`. CSS змінює кольори за атрибутом `data-theme`.
+- **FiltersContext** - форма фільтрів (`react-hook-form`) живе тут, тому `FiltersForm`, `HomePage` і `LaunchesContainer` беруть `control`, `filters`, `reset` без props. Фільтри не губляться, коли перейти на деталі й повернутись.
 
 ## Структура
 
 | Файл | Роль |
 |---|---|
-| `hooks/useDebounce.js` | Загальний хук затримки значення |
-| `hooks/useFetch.js` | Загальний хук запиту: `{ data, loading, error }`, `AbortController` |
-| `components/FiltersForm.jsx` | Форма фільтрів (`Controller`: value + onChange) |
-| `components/LaunchesContainer.jsx` | Стани loading / error / empty + сортування (derived state) |
-| `components/LaunchesTable.jsx` | Presentational: лише таблиця |
-| `components/KPICard.jsx` | Presentational: KPI-картка |
-| `api.js` | Адреса API розбита на рівні: хост + endpoint (параметри формує форма) |
-| `filterOptions.js` | Початкові значення форми й варіанти для select |
-| `App.jsx` | З'єднує форму, хуки, KPI та таблицю |
-
-## Фільтри
-
-- **Пошук** — параметр `search` (місія, ракета, агентство), з debounce 400 мс
-- **Агентство** — `lsp__name`
-- **Статус** — `status__ids`
-- **Кількість** — `limit` (10 / 20 / 50)
-- **Скинути фільтри** — `reset()` повертає форму до `DEFAULT_FILTERS`
+| `context/ThemeContext.jsx` | Провайдер і контекст теми |
+| `context/FiltersContext.jsx` | Провайдер і контекст фільтрів |
+| `pages/HomePage.jsx` | useDebounce + useFetch + KPI + таблиця |
+| `pages/LaunchDetailsPage.jsx` | useParams + useFetch, розширена інформація, «Назад» |
+| `pages/NotFoundPage.jsx` | Невідома адреса |
+| `components/Layout.jsx` | Спільна шапка й `Outlet` |
+| `components/LaunchesContainer.jsx` | Сортування, loading/error/empty, перехід на деталі |
+| `components/LaunchesTable.jsx` | Presentational: таблиця |
+| `hooks/useDebounce.js`, `hooks/useFetch.js` | Загальні хуки (з lab3) |
+| `api.js` | Адреса API: хост + endpoint |
 
 ## КОП-практики
 
 | Практика | Де |
 |---|---|
-| Controlled components, single source of truth | `FiltersForm` + `useForm` |
-| Компонент-контракт (value + onChange) | `Controller` → `value`, `onChange` |
-| Reuse логіки через custom hooks | `useDebounce`, `useFetch` |
-| Композиція хуків | `App`: `useForm` → `useDebounce` → `useFetch` |
-| Відділення логіки від представлення | Container / Presentational |
-| Derived state без мутацій | `[...launches].sort(...)` у `LaunchesContainer` |
-| Скасування запитів | `AbortController` у `useFetch` |
+| Маршрут як компонент | `<Route element={...} />` у `App.jsx` |
+| URL як стан | `/launch/:id` + `useParams` |
+| Усунення prop drilling | `ThemeContext`, `FiltersContext` + `useContext` |
+| Provider pattern, композиція через children | `ThemeProvider`, `FiltersProvider` |
+| Декомпозиція на сторінки | `pages/` |
+| Reuse логіки | `useFetch` і для списку, і для деталей |

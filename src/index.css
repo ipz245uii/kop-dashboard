@@ -1,3 +1,69 @@
+/* ---------- теми ----------
+   Усі кольори лежать у змінних. Світла тема — за замовчуванням,
+   а коли ThemeContext ставить data-theme="dark", змінні підміняються. */
+
+:root {
+  --bg: #f5f5f5;
+  --card: #ffffff;
+  --text: #222222;
+  --muted: #666666;
+  --muted-light: #888888;
+  --border: #eeeeee;
+  --input-border: #cccccc;
+  --accent: #0066cc;
+  --head-bg: #f9f9f9;
+  --row-hover: #f3f7fc;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --kpi-value: #1a1a2e;
+  --error: #c0392b;
+  --spinner-track: #dddddd;
+
+  --success-bg: #d4edda;
+  --success-text: #155724;
+  --failure-bg: #f8d7da;
+  --failure-text: #721c24;
+  --partial-bg: #ffe5d0;
+  --partial-text: #8a4b08;
+  --tbd-bg: #fff3cd;
+  --tbd-text: #856404;
+  --go-bg: #cce5ff;
+  --go-text: #004085;
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #12141a;
+  --card: #1c1f27;
+  --text: #e6e8ee;
+  --muted: #a3a9b8;
+  --muted-light: #8a90a0;
+  --border: #2b2f3a;
+  --input-border: #3a3f4d;
+  --accent: #6cb0ff;
+  --head-bg: #232732;
+  --row-hover: #262b38;
+  --shadow: rgba(0, 0, 0, 0.5);
+  --kpi-value: #e6e8ee;
+  --error: #ff8a7a;
+  --spinner-track: #3a3f4d;
+
+  --success-bg: #1f4d33;
+  --success-text: #9be2b3;
+  --failure-bg: #5a2227;
+  --failure-text: #f2a3aa;
+  --partial-bg: #5a3a17;
+  --partial-text: #ffc58a;
+  --tbd-bg: #5a4b17;
+  --tbd-text: #ffe08a;
+  --go-bg: #17406b;
+  --go-text: #9cc8ff;
+
+  color-scheme: dark;
+}
+
+/* ---------- базове ---------- */
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -6,8 +72,12 @@
 
 body {
   font-family: Arial, sans-serif;
-  background: #f5f5f5;
-  color: #222;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: var(--accent);
 }
 
 .app {
@@ -17,6 +87,10 @@ body {
 }
 
 .app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
   margin-bottom: 24px;
 }
 
@@ -26,11 +100,37 @@ body {
 }
 
 .app-header p {
-  color: #666;
+  color: var(--muted);
   font-size: 0.9rem;
 }
 
-/* KPI */
+.brand {
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: var(--accent);
+}
+
+/* перемикач теми */
+.theme-btn {
+  padding: 8px 14px;
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.theme-btn:hover {
+  border-color: var(--accent);
+}
+
+/* ---------- KPI ---------- */
+
 .kpi-row {
   display: flex;
   gap: 16px;
@@ -39,38 +139,39 @@ body {
 }
 
 .kpi-card {
-  background: white;
+  background: var(--card);
   border-radius: 8px;
   padding: 20px;
   flex: 1;
   min-width: 150px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  box-shadow: 0 1px 4px var(--shadow);
 }
 
 .kpi-card h3 {
   font-size: 0.85rem;
-  color: #666;
+  color: var(--muted);
   margin-bottom: 8px;
 }
 
 .kpi-value {
   font-size: 2rem;
   font-weight: bold;
-  color: #1a1a2e;
+  color: var(--kpi-value);
 }
 
 .kpi-sub {
   font-size: 0.8rem;
-  color: #888;
+  color: var(--muted-light);
   margin-top: 4px;
 }
 
-/* Widget */
+/* ---------- віджети ---------- */
+
 .widget {
-  background: white;
+  background: var(--card);
   border-radius: 8px;
   padding: 20px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  box-shadow: 0 1px 4px var(--shadow);
 }
 
 .full-width {
@@ -84,11 +185,12 @@ body {
 
 .hint {
   font-size: 0.8rem;
-  color: #888;
+  color: var(--muted-light);
   margin-bottom: 16px;
 }
 
-/* Table */
+/* ---------- таблиця ---------- */
+
 .launches-table {
   width: 100%;
   border-collapse: collapse;
@@ -99,19 +201,31 @@ body {
 .launches-table td {
   padding: 10px 12px;
   text-align: left;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--border);
 }
 
 .launches-table th {
-  background: #f9f9f9;
+  background: var(--head-bg);
   font-weight: 600;
 }
 
-.launches-table tr:hover {
-  background: #fafafa;
+.launches-table tr.clickable {
+  cursor: pointer;
 }
 
-/* Sort button */
+.launches-table tr.clickable:hover {
+  background: var(--row-hover);
+}
+
+.row-link {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.row-link:hover {
+  text-decoration: underline;
+}
+
 .sort-btn {
   background: none;
   border: none;
@@ -119,42 +233,58 @@ body {
   font-weight: 600;
   font-size: 0.88rem;
   padding: 0;
-  color: #333;
+  color: var(--text);
 }
 
 .sort-btn.active {
-  color: #0066cc;
+  color: var(--accent);
 }
 
-/* Status badges */
+/* ---------- статуси ---------- */
+
 .status {
   padding: 2px 8px;
   border-radius: 12px;
   font-size: 0.78rem;
   font-weight: 500;
+  white-space: nowrap;
 }
 
-.status-success { background: #d4edda; color: #155724; }
-.status-failure { background: #f8d7da; color: #721c24; }
-.status-tbd     { background: #fff3cd; color: #856404; }
-.status-go      { background: #cce5ff; color: #004085; }
+.status-success { background: var(--success-bg); color: var(--success-text); }
+.status-failure { background: var(--failure-bg); color: var(--failure-text); }
+.status-partial { background: var(--partial-bg); color: var(--partial-text); }
+.status-tbd     { background: var(--tbd-bg);     color: var(--tbd-text); }
+.status-go      { background: var(--go-bg);      color: var(--go-text); }
 
-/* Loading / Error / Empty */
+/* ---------- loading / error / empty ---------- */
+
 .state-box {
   padding: 48px;
   text-align: center;
-  color: #555;
+  color: var(--muted);
 }
 
 .state-box.error {
-  color: #c0392b;
+  color: var(--error);
+}
+
+.state-hint {
+  font-size: 0.85rem;
+  color: var(--muted-light);
+  margin: 8px 0 16px;
+}
+
+.big-text {
+  font-size: 3rem;
+  font-weight: bold;
+  color: var(--muted-light);
 }
 
 .spinner {
   width: 36px;
   height: 36px;
-  border: 4px solid #ddd;
-  border-top-color: #0066cc;
+  border: 4px solid var(--spinner-track);
+  border-top-color: var(--accent);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
   margin: 0 auto 16px;
@@ -164,13 +294,8 @@ body {
   to { transform: rotate(360deg); }
 }
 
-.empty {
-  padding: 48px;
-  text-align: center;
-  color: #888;
-}
+/* ---------- форма фільтрів ---------- */
 
-/* ---- ЛР3: форма фільтрів ---- */
 .filters-widget {
   margin-bottom: 24px;
 }
@@ -196,50 +321,122 @@ body {
 
 .field label {
   font-size: 0.8rem;
-  color: #666;
+  color: var(--muted);
 }
 
 .field input,
 .field select {
   padding: 8px 10px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--input-border);
   border-radius: 6px;
   font-size: 0.9rem;
-  background: white;
+  background: var(--card);
+  color: var(--text);
 }
 
 .field input:focus,
 .field select:focus {
-  outline: 2px solid #0066cc;
+  outline: 2px solid var(--accent);
   outline-offset: 1px;
-  border-color: #0066cc;
+  border-color: var(--accent);
 }
 
 .reset-btn {
   padding: 8px 16px;
-  border: 1px solid #0066cc;
+  border: 1px solid var(--accent);
   border-radius: 6px;
-  background: white;
-  color: #0066cc;
+  background: transparent;
+  color: var(--accent);
   font-size: 0.9rem;
   cursor: pointer;
 }
 
 .reset-btn:hover:not(:disabled) {
-  background: #0066cc;
-  color: white;
+  background: var(--accent);
+  color: var(--card);
 }
 
 .reset-btn:disabled {
-  border-color: #ccc;
-  color: #aaa;
+  border-color: var(--input-border);
+  color: var(--muted-light);
   cursor: not-allowed;
 }
 
-.state-hint {
-  font-size: 0.85rem;
-  color: #888;
-  margin: 8px 0 16px;
+/* ---------- сторінка деталей ---------- */
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+  text-decoration: none;
 }
 
-.status-partial { background: #ffe5d0; color: #8a4b08; }
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.details-header {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.details-image {
+  width: 220px;
+  max-width: 40%;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.details-title {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.details-sub {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.details-section h2 {
+  margin-bottom: 12px;
+}
+
+.details-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 16px;
+  font-size: 0.9rem;
+}
+
+.details-list dt {
+  color: var(--muted);
+}
+
+.details-list dd {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .app-header {
+    flex-direction: column;
+  }
+
+  .details-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .details-image {
+    width: 100%;
+    max-width: 100%;
+  }
+}
