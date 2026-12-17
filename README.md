@@ -1,75 +1,38 @@
-<<<<<<< HEAD
-# Space Launch Dashboard — Лабораторна робота №1
+# Space Launch Dashboard — Лабораторна робота №2
 
 **Курс:** Компонентно-орієнтоване програмування (КОП)  
-**Варіант:** 5 - Космічні запуски (`ll.thespacedevs.com`)  
-**Мета:** Розбити інтерфейс на компоненти, передавати дані через props, керувати локальним станом (useState) та обробляти події.
+**Варіант:** 5 — Космічні запуски (lldev.thespacedevs.com)  
+**Мета:** Завантажити реальні дані з API, обробити стани loading/error/empty, відсортувати таблицю
 
----
-
-## Запуск проєкту
+## Запуск
 
 ```bash
 npm install
 npm run dev
 ```
 
-Відкрити у браузері: `http://localhost:5173`
-
----
-
-## Структура проєкту
+## Структура компонентів
 
 ```
 src/
-  components/
-    KPICard.jsx       # KPI-картка (перевикористовуваний компонент)
-    Counter.jsx       # Лічильник із кнопками +/-/Reset
-    Toggle.jsx        # Перемикач одиниць виміру км/с ↔ миль/с
-    FilteredList.jsx  # Список місій із фільтром по агенції
-  App.jsx             # Головний layout
-  main.jsx            # Точка входу
-  index.css           # Стилі
-index.html
+├── hooks/
+│   └── useLaunches.js        # Кастомний хук — fetch + useState + useEffect
+├── components/
+│   ├── KPICard.jsx            # Presentational: картка з числом
+│   ├── LaunchesContainer.jsx  # Container: логіка сортування, стани
+│   └── LaunchesTable.jsx      # Presentational: таблиця
+└── App.jsx                    # Збирає KPI + LaunchesContainer
 ```
-
----
-
-## Компоненти
-
-### KPICard
-Presentational-компонент. Отримує `title`, `value`, `change` через props.  
-Використовується тричі з різними даними - без дублювання коду.
-
-### Counter
-Зберігає `count` у власному стані (`useState`).  
-Кнопки `+`, `-`, `Reset` оновлюють стан іммутабельно через функцію-оновлювач.
-
-### Toggle
-Перемикає одиниці швидкості між км/с і миль/с.  
-Використовує `useState` + умовний рендеринг.
-
-### FilteredList
-Статичний масив місій + `<select>` для фільтрації по агенції.  
-Фільтрація іммутабельна - `.filter()` повертає новий масив, оригінал не змінюється.  
-Кожен елемент списку рендериться з унікальним `key`.
-
----
 
 ## КОП-практики
 
-| Практика | Де застосовано |
+| Практика | Де реалізована |
 |---|---|
-| Декомпозиція UI | Кожен віджет - окремий компонент у окремому файлі |
-| Single responsibility | Кожен компонент робить одну річ |
-| Props як контракт | KPICard отримує всі дані виключно через props |
-| Перевикористання | KPICard рендериться 3 рази з різними props |
-| useState | Counter, Toggle, FilteredList |
-| Іммутабельні оновлення | `setCount(prev => prev + 1)`, `.filter()` |
-| Controlled input | `<select>` керується через `value` + `onChange` |
-| Коректний key | Всі списки рендеряться з `key={id}` |
-| Односпрямований потік | Дані йдуть App → компонент через props |
-=======
-# kop-dashboard
-Аналітичний дашборд - курс КОП
->>>>>>> 9e6949653a4a491bccbbe191a4661ccd13cbca91
+| `useEffect` для side-effects | `useLaunches.js` |
+| Кастомний хук | `useLaunches.js` |
+| Container / Presentational | `LaunchesContainer` + `LaunchesTable` |
+| Стани loading / error / empty | `LaunchesContainer.jsx` |
+| Derived state (сортування) | `[...launches].sort(...)` без мутації |
+| `key` у списку | `launch.id` у таблиці |
+| KPI з реальних даних | `App.jsx` через `useLaunches` |
+| Іммутабельність | spread `[...launches]` перед sort |

@@ -1,44 +1,51 @@
 import KPICard from "./components/KPICard";
-import Counter from "./components/Counter";
-import Toggle from "./components/Toggle";
-import FilteredList from "./components/FilteredList";
+import LaunchesContainer from "./components/LaunchesContainer";
+import useLaunches from "./hooks/useLaunches";
 
-const KPI_DATA = [
-  { id: 1, title: "Наступний запуск",    value: "3д 14г", change: -5.2 },
-  { id: 2, title: "Запусків цього року", value: "212",    change: 18.4 },
-  { id: 3, title: "Успішних місій",      value: "94.3%",  change: 2.1  },
-];
-
+// KPI рахуються з реальних даних, хук викликається у батьківському компоненті
 function App() {
+  const { launches, loading } = useLaunches();
+
+
+  const total = launches.length;
+  const successful = launches.filter(
+    (l) => l.status?.abbrev === "Success"
+  ).length;
+  const agencies = new Set(
+    launches.map((l) => l.launch_service_provider?.name).filter(Boolean)
+  ).size;
+
   return (
     <div className="app">
-      <h1>Space Launch Dashboard</h1>
+      <header className="app-header">
+        <h1>Space Launch Dashboard</h1>
+        <p>Варіант 5</p>
+      </header>
 
-      <section>
-        <h2>KPI</h2>
-        <div className="kpi-grid">
-          {KPI_DATA.map((kpi) => (
-            <KPICard
-              key={kpi.id}
-              title={kpi.title}
-              value={kpi.value}
-              change={kpi.change}
-            />
-          ))}
-        </div>
+      {/* KPI з реальних даних */}
+      <section className="kpi-row">
+        <KPICard
+          title="Запусків завантажено"
+          value={loading ? "..." : total}
+          sub="з API"
+        />
+        <KPICard
+          title="Успішних"
+          value={loading ? "..." : successful}
+          sub={loading ? "" : `${total ? Math.round((successful / total) * 100) : 0}%`}
+        />
+        <KPICard
+          title="Агентств"
+          value={loading ? "..." : agencies}
+          sub="унікальних"
+        />
       </section>
 
-      <section>
-        <h2>Інструменти</h2>
-        <div className="widgets-grid">
-          <Counter label="Відстежуваних місій" initialValue={5} />
-          <Toggle />
-        </div>
-      </section>
-
-      <section>
-        <h2>Список місій</h2>
-        <FilteredList />
+      {/* Таблиця запусків */}
+      <section className="widget full-width">
+        <h2>Останні космічні запуски</h2>
+        <p className="hint">Натисніть на заголовок колонки для сортування</p>
+        <LaunchesContainer />
       </section>
     </div>
   );
